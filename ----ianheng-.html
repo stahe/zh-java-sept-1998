@@ -1,0 +1,1867 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Java编程语言入门">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/zh-java-sept-1998/----ianheng-.html">
+      
+      
+        <link rel="prev" href="hiong-jdbc-api-ininghuuuuani.html">
+      
+      
+        <link rel="next" href="tcp-ip-ianheng.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. 线程 - Java编程语言入门</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Java编程语言入门";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Java编程语言入门" class="md-header__button md-logo" aria-label="Java编程语言入门" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Java编程语言入门
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7.     线程 
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/zh-java-sept-1998" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Java编程语言入门" class="md-nav__button md-logo" aria-label="Java编程语言入门" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Java编程语言入门
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/zh-java-sept-1998" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    欢迎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ianie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-java-uaneihu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.  Java 语言的基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="----eiuieou.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.     类与接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="javahongehangongei-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Java中的常用类 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uingonguieian.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 图形用户界面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hiong-jdbc-api-ininghuuuuani.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 使用 JDBC API 进行数据库管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.     线程 
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="----ianheng-.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.     线程 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. 引言
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. 创建执行线程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. 线程的优势
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. 一款图形时钟应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. 一个 时钟小程序
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. 任务同步
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.6. 任务同步">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#761" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.1. 一个未同步的计数器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#762" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.2. 按方法同步计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#763" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.3. 通过对象同步的计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#764" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.4. 基于事件的同步
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tcp-ip-ianheng.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. TCP-IP 编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-rmi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Java RMI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ouian-corba-enuhiingonghengu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 构建 CORBA 分布式应用程序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="toc427837411"></a>
+<a id="toc428596954"></a>
+<a id="toc12502415"></a>
+<a id="toc12362927"></a>
+<a id="toc12361099"></a>
+<a id="toc12157552"></a>
+<a id="toc11990042"></a>
+<a id="toc10974634"></a>
+<a id="toc459349524"></a>
+<a id="toc459264029"></a>
+<a id="toc459263792"></a></p>
+<h1 id="7">7. <span style="color: #365f91">线程</span></h1>
+<p><a id="toc10974635"></a>
+<a id="toc459349525"></a>
+<a id="toc459264030"></a>
+<a id="toc459263793"></a>
+<a id="toc428596955"></a>
+<a id="toc427837412"></a>
+<a id="toc12502416"></a>
+<a id="toc12362928"></a>
+<a id="toc12361100"></a>
+<a id="toc12157553"></a>
+<a id="toc11990043"></a>
+<a id="toc9394428"></a>
+<a id="toc9054087"></a></p>
+<h2 id="71">7.1. <span style="color: #4f81bd">引言</span></h2>
+<p>当应用程序启动时，它会在一个称为<strong>线程的</strong>执行流中运行。表示<em>线程</em>的类是 <em>java.lang.Thread</em> 类，它具有以下属性和方法：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">currentThread</span><span class="p">()</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">返回当前正在运行的线程</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>setName()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">设置线程的名称</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>getName()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">线程名称</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>isAlive()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">指示线程是否处于活动状态（true）或非活动状态（false）</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>start()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">启动线程的执行</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>run()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">在前面的 start 方法执行完毕后自动执行的方法</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sleep(n)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">将线程的执行暂停 n 毫秒</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>join()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">阻塞操作——等待线程完成后才继续执行下一条指令</div></td></tr></table>
+
+<p>最常用的构造函数如下：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">Thread</span><span class="p">()</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">创建对一个异步任务的引用。该任务此时仍处于非活动状态。创建的任务必须具有 <b>run</b> 方法：通常会使用从 <i>Thread</i> 派生的类。</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">Thread</span><span class="p">(</span><span class="n">Runnable</span><span class="w"> </span><span class="n">对象</span><span class="p">)</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">与上述相同，但作为参数传递的 <i>Runnable</i> 对象实现了 <i>run</i> 方法。</div></td></tr></table>
+
+<p>让我们看一个简单的应用程序，演示主执行线程的存在——即类的主函数运行的那个线程：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// use of threads</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.*</span><span class="p">;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">thread1</span><span class="p">{</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">         </span><span class="c1">// init current thread</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span><span class="n">Thread</span><span class="w"> </span><span class="n">main</span><span class="o">=</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">();</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">         </span><span class="c1">// display</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Thread courant : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">         </span><span class="c1">// we change the name</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">        </span><span class="n">main</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">&quot;myMainThread&quot;</span><span class="p">);</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">         </span><span class="c1">// check</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Thread courant : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">         </span><span class="c1">// infinite loop</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="kc">true</span><span class="p">){</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">        </span><span class="c1">// time recovery</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">      </span><span class="n">Calendar</span><span class="w"> </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">             </span><span class="c1">// display</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; : &quot;</span><span class="w"> </span><span class="o">+</span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">             </span><span class="c1">// temporary shutdown</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">            </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">        </span><span class="p">}</span><span class="c1">//while</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="w">    </span><span class="p">}</span><span class="c1">//hand</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="p">}</span><span class="c1">//class</span>
+</code></pre></div>
+<p>屏幕输出：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">Thread courant : main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Thread courant : myMainThread</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">myMainThread : 15:34:9</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">myMainThread : 15:34:10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">myMainThread : 15:34:11</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">myMainThread : 15:34:12</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Terminer le programme de commandes (O/N) ? o<span style="font-style:italic"></span></span></span>
+</code></pre></div>
+
+<p>上例说明了以下几点：</p>
+<ul>
+  <li><i>main</i> 函数在线程中运行正常
+  </li>
+  <li>我们可以通过 <i>Thread.currentThread()</i> 访问该线程的属性
+  </li>
+  <li><i>sleep</i> 方法的作用。在此，执行 <i>main 方法的</i>线程在每次显示之间会暂停 1 秒。
+  </li>
+</ul>
+<p><a id="toc12502417"></a>
+<a id="toc12362929"></a>
+<a id="toc12361101"></a>
+<a id="toc12157554"></a>
+<a id="toc11990044"></a>
+<a id="toc9394429"></a>
+<a id="toc9054088"></a></p>
+<h2 id="72">7.2. <span style="color: #4f81bd">创建执行线程</span></h2>
+<p>在某些应用程序中，代码片段可能在不同的执行线程中“同时”运行。当我们说线程同时运行时，通常只是一个宽泛的说法。如果机器只有一个处理器（这种情况至今仍很常见），则线程会共享该处理器：它们轮流在短暂的一瞬间（几毫秒）访问处理器。这正是产生并行执行错觉的原因。 分配给<em>一个线程</em>的时间长短取决于多种因素，包括其优先级——该优先级有默认值，但也可以通过编程方式设置。当一个<em>线程</em>拥有处理器时，它通常会使用分配给它的全部时间。不过，它也可以提前释放处理器：</p>
+<ul>
+  <li>通过等待某个事件（<i>wait、join</i>）
+  </li>
+  <li>通过休眠指定时间（<i>sleep</i>）
+  </li>
+</ul>
+
+<ul>
+  <li><b>线程 T</b> 可以通过多种方式创建
+  </li>
+</ul>
+
+<ol>
+    <ul>
+      <li>通过继承 <i>Thread</i> 类并重写其 <i>run</i> 方法。
+      </li>
+      <li>在类中实现 <i>Runnable</i> 接口，并使用 <i>new Thread(Runnable)</i> 构造函数。<i>Runnable</i> 是一个仅定义了一个方法的接口：<i>public void run()</i>。因此，上述构造函数的参数可以是任何实现了此 <i>run</i> 方法的类实例。
+      </li>
+    </ul>
+</ol>
+
+<p>在下面的示例中，使用一个继承自 Thread 类的匿名类来创建线程：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">            </span><span class="c1">// create thread i</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">            </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">          </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">            </span><span class="n">affiche</span><span class="p">();</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">      </span><span class="p">};</span><span class="c1">//def tasks[i]</span>
+</code></pre></div>
+<p>此处的 <em>run</em> 方法只是调用了 <em>display</em> 方法。</p>
+<ul>
+  <li>线程 T 的执行由 <b>T.start()</b> 启动：该方法属于 Thread 类，会在自动调用 Thread 或 <i>Runnable</i> 接口的 run 方法之前执行一系列初始化操作。执行 <i>T.start()</i> 语句的程序不会等待任务 T 完成：它会立即继续执行下一条语句。 此时，我们有两个任务正在并行运行。它们通常需要能够相互通信，以了解待处理的共享工作的状态。这就是线程同步的问题。
+  </li>
+</ul>
+
+<ul>
+  <li>线程一旦启动，便会自主运行。当其正在执行的 <i>run</i> 函数完成工作后，线程便会停止。
+  </li>
+</ul>
+
+<ul>
+  <li>我们可以使用 <b>T.join()</b> 等待线程 T 执行完毕。这是一条阻塞指令：执行该指令的程序将被阻塞，直到任务 T 完成工作。这也是一种同步手段。
+  </li>
+</ul>
+
+<p>让我们来分析以下程序：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">// use of threads</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.*</span><span class="p">;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">thread2</span><span class="p">{</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">         </span><span class="c1">// init current thread</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">        </span><span class="n">Thread</span><span class="w"> </span><span class="n">main</span><span class="o">=</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">();</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">         </span><span class="c1">// give a name to the current thread</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">        </span><span class="n">main</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">&quot;myMainThread&quot;</span><span class="p">);</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">         </span><span class="c1">// start of hand</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;début du thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">         </span><span class="c1">// creation of execution threads</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">        </span><span class="n">Thread</span><span class="o">[]</span><span class="w"> </span><span class="n">tâches</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="o">[</span><span class="mi">5</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="n">tâches</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">             </span><span class="c1">// create thread i</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">            </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">          </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">            </span><span class="n">affiche</span><span class="p">();</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="w">      </span><span class="p">};</span><span class="c1">//def tasks[i]</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="w">             </span><span class="c1">// set the thread name</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a><span class="w">            </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">i</span><span class="p">);</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a><span class="w">             </span><span class="c1">// start execution of thread i</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a><span class="w">            </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a><span class="w">        </span><span class="p">}</span><span class="c1">//for</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a><span class="w">         </span><span class="c1">// end of hand</span>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;fin du thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a><span class="w">    </span><span class="p">}</span><span class="c1">//Main</span>
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">affiche</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a><span class="w">         </span><span class="c1">// time recovery</span>
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a><span class="w">    </span><span class="n">Calendar</span><span class="w"> </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a><span class="w">         </span><span class="c1">// display start of execution</span>
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Début d&#39;exécution de la méthode affiche dans le Thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="o">+</span><span class="w"> </span><span class="s">&quot; : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a><span class="w">         </span><span class="c1">// sleep for 1 s</span>
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a><span class="w">    </span><span class="p">}</span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a><span class="w">     </span><span class="c1">// time recovery</span>
+<a id="__codelineno-12-48" name="__codelineno-12-48" href="#__codelineno-12-48"></a><span class="w">    </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span><span class="w">    </span>
+<a id="__codelineno-12-49" name="__codelineno-12-49" href="#__codelineno-12-49"></a><span class="w">    </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-12-50" name="__codelineno-12-50" href="#__codelineno-12-50"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-12-51" name="__codelineno-12-51" href="#__codelineno-12-51"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-12-52" name="__codelineno-12-52" href="#__codelineno-12-52"></a><span class="w">         </span><span class="c1">// display end of run</span>
+<a id="__codelineno-12-53" name="__codelineno-12-53" href="#__codelineno-12-53"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Fin d&#39;exécution de la méthode affiche dans le Thread &quot;</span><span class="w"> </span>
+<a id="__codelineno-12-54" name="__codelineno-12-54" href="#__codelineno-12-54"></a><span class="w">    </span><span class="o">+</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="o">+</span><span class="w"> </span><span class="s">&quot; : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-12-55" name="__codelineno-12-55" href="#__codelineno-12-55"></a><span class="w">    </span><span class="p">}</span><span class="c1">// poster</span>
+<a id="__codelineno-12-56" name="__codelineno-12-56" href="#__codelineno-12-56"></a><span class="p">}</span><span class="c1">//class</span>
+</code></pre></div>
+<p>主线程（即执行 <em>main</em> 函数的线程）会创建另外 5 个线程，负责执行静态的 <em>display</em> 方法。结果如下：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">début du thread myMainThread</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 0 : 15:48:3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin du thread myMainThread</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 1 : 15:48:3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 2 : 15:48:3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 3 : 15:48:3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 4 : 15:48:3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Fin d&#x27;exécution de la méthode affiche dans le Thread 0 : 15:48:4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Fin d&#x27;exécution de la méthode affiche dans le Thread 1 : 15:48:4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Fin d&#x27;exécution de la méthode affiche dans le Thread 2 : 15:48:4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Fin d&#x27;exécution de la méthode affiche dans le Thread 3 : 15:48:4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Fin d&#x27;exécution de la méthode affiche dans le Thread 4 : 15:48:4<span style="font-style:italic"></span></span></span>
+</code></pre></div>
+
+<p>这些结果非常有参考价值：</p>
+<ul>
+  <li>首先，我们可以看到线程的启动并不阻塞。<i>main</i> 方法并行启动了 5 个线程的执行，并在它们之前完成了执行。该操作
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>            // on lance l&#39;exécution du thread i
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>            tâches[i].start();
+</code></pre></div>
+<p>会启动线程 <em>tasks[i]</em> 的执行，但一旦完成，程序会立即继续执行下一条语句，而不会等待该线程结束。</p>
+<ul>
+  <li>所有创建的线程都必须执行 <i>display</i> 方法。执行顺序是不可预测的。尽管在示例中，执行顺序似乎遵循了线程启动的顺序，但无法由此得出普遍结论。此处的操作系统拥有 6 个线程和一个处理器。它将根据自身的规则将处理器分配给这 6 个线程。
+  </li>
+  <li>结果显示了 <i>sleep</i> 方法的影响。在示例中，线程 0 最先执行 <i>display</i> 方法。它先显示“开始执行”消息，随后执行 <i>sleep</i> 方法，该方法使其暂停 1 秒。此后，它将失去处理器，处理器将供其他线程使用。 示例表明线程 1 将获得该处理器。线程 1 将遵循与其他线程相同的执行路径。当线程 0 的 1 秒睡眠期结束时，其执行即可恢复。系统将处理器分配给它，它便能完成 <i>display</i> 方法的执行。
+  </li>
+</ul>
+
+<p>让我们修改程序，在 <code>*main</code>* 方法结尾添加以下指令：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="w">         </span><span class="c1">// end of hand</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;fin du thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">     </span><span class="c1">// application shutdown</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div>
+<p>运行新程序的结果如下：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">début du thread myMainThread</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 0 : 16:5:45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 1 : 16:5:45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 2 : 16:5:45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 3 : 16:5:45</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin du thread myMainThread</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Début d&#x27;exécution de la méthode affiche dans le Thread 4 : 16:5:45<span style="font-style:italic"></span></span></span>
+</code></pre></div>
+
+<p>一旦 <em>main</em> 方法执行以下语句： </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>    System.exit(0);
+</code></pre></div>
+<p>它会停止应用程序的所有线程，而不仅仅是主线程。<em>主</em>方法可能希望在终止自身之前，等待其创建的线程执行完毕。这可以通过使用 Thread 类的 <em>join</em> 方法来实现：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="w">     </span><span class="c1">// waiting for all threads</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="n">tâches</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">            </span><span class="c1">// we wait for thread i</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">            </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">join</span><span class="p">();</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="p">}</span><span class="c1">//for  </span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">         </span><span class="c1">// end of hand</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;fin du thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="n">main</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">     </span><span class="c1">// application shutdown</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div>
+<p>这将产生以下结果：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">début</span><span class="w"> </span><span class="n">du</span><span class="w"> </span><span class="n">thread</span><span class="w"> </span><span class="n">myMainThread</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">Début</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">9</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">Début</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">9</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">Début</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">9</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">Début</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">9</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">Début</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">9</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">Fin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">Fin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">Fin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">Fin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="n">Fin</span><span class="w"> </span><span class="n">d</span><span class="err">&#39;</span><span class="n">exécution</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="n">méthode</span><span class="w"> </span><span class="n">affiche</span><span class="w"> </span><span class="n">dans</span><span class="w"> </span><span class="n">le</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="n">fin</span><span class="w"> </span><span class="n">du</span><span class="w"> </span><span class="n">thread</span><span class="w"> </span><span class="n">myMainThread</span>
+</code></pre></div>
+<p><a id="toc491677636"></a>
+<a id="toc12502418"></a>
+<a id="toc12362930"></a>
+<a id="toc12361102"></a>
+<a id="toc12157555"></a>
+<a id="toc11990045"></a>
+<a id="toc9394430"></a>
+<a id="toc9054089"></a></p>
+<h2 id="73">7.3. <span style="color: #4f81bd">线程的优势</span></h2>
+<p>既然我们已经指出了默认线程（即执行 <em>Main</em> 方法的那个）的存在，并且知道如何创建其他线程，那么让我们来探讨一下线程对我们的好处，以及为什么我们要在这里介绍它们。 有一种应用程序非常适合使用线程：互联网上的客户端-服务器应用程序。在这种应用程序中，位于机器 S1 上的服务器响应来自远程机器 C1、C2、...、Cn 上客户端的请求。</p>
+<p><img src="images/100000000000037D0000012A2A636DB3.png" width="445" height="148" style="width:11.762cm;height:3.925cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000037D0000012A2A636DB3.png" /></p>
+<p>我们每天都在使用遵循这种模式的互联网应用程序：Web 服务、电子邮件、论坛浏览、文件传输……在上图中，服务器 S1 必须同时为客户端 C1、C2、……、Cn 提供服务。以向客户端传输文件的 FTP（文件传输协议）服务器为例，我们知道文件传输有时可能需要数小时。 当然，单个客户端独占服务器如此长时间是绝无可能的。通常的做法是，服务器创建与客户端数量相等的执行线程。每个线程随后负责处理特定的客户端。由于处理器在机器上的所有活动线程之间循环共享，服务器在每个客户端上花费的时间都很短，从而确保了服务的并发性。</p>
+<p><img src="images/1000000000000365000001B04D202552.png" width="435" height="216" style="width:11.499cm;height:5.717cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000365000001B04D202552.png" /></p>
+<p><a id="toc12362931"></a>
+<a id="toc12361103"></a>
+<a id="toc12157556"></a>
+<a id="toc11990046"></a>
+<a id="toc12502419"></a></p>
+<h2 id="74">7.4. <span style="color: #4f81bd">一款图形时钟应用</span></h2>
+<p>请看以下应用程序，它会显示一个窗口，其中包含一个时钟和一个用于停止或重启时钟的按钮：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000008F0000007B7A151255.png" width="142" height="122" style="display:inline-block; margin:4px;width:3.747cm;height:3.223cm;" class="odt-zoomable" data-zoom-src="images/100000000000008F0000007B7A151255.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000008C0000007819A2608F.png" width="142" height="121" style="display:inline-block; margin:4px;width:3.747cm;height:3.21cm;" class="odt-zoomable" data-zoom-src="images/100000000000008C0000007819A2608F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000008E0000007A24BFEFA6.png" width="142" height="122" style="display:inline-block; margin:4px;width:3.747cm;height:3.217cm;" class="odt-zoomable" data-zoom-src="images/100000000000008E0000007A24BFEFA6.png" /></td></tr></table>
+
+<p>为了使时钟正常运行，必须有一个进程每秒更新一次时间。同时，还需监听窗口中发生的事件：当用户点击“停止”按钮时，时钟必须停止。这里有两个并行且异步的任务：用户可能在任何时候点击按钮。 </p>
+<p>设想时钟尚未启动时用户点击“开始”按钮的情况。这属于典型的事件，人们可能会认为由运行该窗口的线程中的某个方法来管理时钟。然而，当 GUI 应用程序中的某个方法正在运行时，其所属线程将不再监听 GUI 事件。这些事件发生后会被放入队列中，待当前运行的方法结束之后再由应用程序处理。 在我们的时钟示例中，该方法将始终处于运行状态，因为只有点击“停止”按钮才能终止它。然而，该事件只有在方法执行完毕后才会被处理。我们陷入了一个死循环。</p>
+<p>解决此问题的方案是：当用户点击“开始”按钮时，启动一个任务来管理时钟，但应用程序仍可继续监听窗口中发生的事件。这样，我们将有两个独立的任务并行运行：</p>
+<ul>
+  <li>时钟管理
+  </li>
+  <li>监听窗口事件
+  </li>
+</ul>
+
+<p>让我们回到我们的图形时钟：</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000187000001561F97F17C.png" width="197" height="172" style="display:inline-block; margin:4px;width:5.212cm;height:4.56cm;" class="odt-zoomable" data-zoom-src="images/1000000000000187000001561F97F17C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>不。</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>类型</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>名称</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>角色</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JTextField (Editable=false)</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">txtClock</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">显示时间</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JButton</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">btnGoStop</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">停止或启动时钟</div></td></tr></table></td></tr></table>
+
+<p>使用 JBuilder 构建的应用程序源代码如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.awt.*</span><span class="p">;</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.awt.event.*</span><span class="p">;</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.swing.*</span><span class="p">;</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.*</span><span class="p">;</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">interfaceHorloge</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JFrame</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">  </span><span class="n">JPanel</span><span class="w"> </span><span class="n">contentPane</span><span class="p">;</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">  </span><span class="n">JTextField</span><span class="w"> </span><span class="n">txtHorloge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JTextField</span><span class="p">();</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">  </span><span class="n">JButton</span><span class="w"> </span><span class="n">btnGoStop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JButton</span><span class="p">();</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">  </span><span class="c1">// instance attributes</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">  </span><span class="kt">boolean</span><span class="w"> </span><span class="n">finHorloge</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">   </span><span class="c1">//Building the frame</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">interfaceHorloge</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="w">    </span><span class="n">enableEvents</span><span class="p">(</span><span class="n">AWTEvent</span><span class="p">.</span><span class="na">WINDOW_EVENT_MASK</span><span class="p">);</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="w">      </span><span class="n">jbInit</span><span class="p">();</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a><span class="w">    </span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="w">      </span><span class="n">e</span><span class="p">.</span><span class="na">printStackTrace</span><span class="p">();</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">runHorloge</span><span class="p">(){</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a><span class="w">    </span><span class="c1">// we don&#39;t stop until we&#39;re told to stop</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">finHorloge</span><span class="p">){</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a><span class="w">       </span><span class="c1">// time recovery</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a><span class="w">      </span><span class="n">Calendar</span><span class="w"> </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a><span class="w">       </span><span class="c1">// it is displayed in the T</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a><span class="w">      </span><span class="n">txtHorloge</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a><span class="w">       </span><span class="c1">// waiting for a second</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a><span class="w">        </span><span class="c1">// output with error</span>
+<a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a><span class="w">      </span><span class="p">}</span><span class="c1">//try</span>
+<a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a><span class="w">    </span><span class="p">}</span><span class="c1">// while</span>
+<a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a><span class="w">  </span><span class="p">}</span><span class="c1">// runHorloge</span>
+<a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a>
+<a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a><span class="w">   </span><span class="c1">//Initialize component</span>
+<a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">jbInit</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a><span class="p">...................</span>
+<a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a>
+<a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a><span class="w">   </span><span class="c1">//Replaced, so we can get out when the window is closed</span>
+<a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a><span class="w">  </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">processWindowEvent</span><span class="p">(</span><span class="n">WindowEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a><span class="p">.............</span>
+<a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a>
+<a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">btnGoStop_actionPerformed</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a><span class="w">    </span><span class="c1">// start/stop clock</span>
+<a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a><span class="w">     </span><span class="c1">// retrieve the button label</span>
+<a id="__codelineno-18-58" name="__codelineno-18-58" href="#__codelineno-18-58"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">libellé</span><span class="o">=</span><span class="n">btnGoStop</span><span class="p">.</span><span class="na">getText</span><span class="p">();</span>
+<a id="__codelineno-18-59" name="__codelineno-18-59" href="#__codelineno-18-59"></a><span class="w">    </span><span class="c1">// launch?</span>
+<a id="__codelineno-18-60" name="__codelineno-18-60" href="#__codelineno-18-60"></a><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">libellé</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;Lancer&quot;</span><span class="p">)){</span>
+<a id="__codelineno-18-61" name="__codelineno-18-61" href="#__codelineno-18-61"></a><span class="w">      </span><span class="c1">// create the thread in which the clock will run</span>
+<a id="__codelineno-18-62" name="__codelineno-18-62" href="#__codelineno-18-62"></a><span class="w">      </span><span class="n">Thread</span><span class="w"> </span><span class="n">thHorloge</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">(){</span>
+<a id="__codelineno-18-63" name="__codelineno-18-63" href="#__codelineno-18-63"></a><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">(){</span>
+<a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a><span class="w">          </span><span class="n">runHorloge</span><span class="p">();</span>
+<a id="__codelineno-18-65" name="__codelineno-18-65" href="#__codelineno-18-65"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-18-66" name="__codelineno-18-66" href="#__codelineno-18-66"></a><span class="w">      </span><span class="p">};</span><span class="c1">//def thread</span>
+<a id="__codelineno-18-67" name="__codelineno-18-67" href="#__codelineno-18-67"></a><span class="w">       </span><span class="c1">// authorize the thread to start</span>
+<a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a><span class="w">      </span><span class="n">finHorloge</span><span class="o">=</span><span class="kc">false</span><span class="p">;</span>
+<a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a><span class="w">       </span><span class="c1">// change the button label</span>
+<a id="__codelineno-18-70" name="__codelineno-18-70" href="#__codelineno-18-70"></a><span class="w">      </span><span class="n">btnGoStop</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;Arrêter&quot;</span><span class="p">);</span>
+<a id="__codelineno-18-71" name="__codelineno-18-71" href="#__codelineno-18-71"></a><span class="w">      </span><span class="c1">// start the thread</span>
+<a id="__codelineno-18-72" name="__codelineno-18-72" href="#__codelineno-18-72"></a><span class="w">      </span><span class="n">thHorloge</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-18-73" name="__codelineno-18-73" href="#__codelineno-18-73"></a><span class="w">      </span><span class="c1">// end</span>
+<a id="__codelineno-18-74" name="__codelineno-18-74" href="#__codelineno-18-74"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-18-75" name="__codelineno-18-75" href="#__codelineno-18-75"></a><span class="w">    </span><span class="p">}</span><span class="c1">//if</span>
+<a id="__codelineno-18-76" name="__codelineno-18-76" href="#__codelineno-18-76"></a><span class="w">    </span><span class="c1">// stop</span>
+<a id="__codelineno-18-77" name="__codelineno-18-77" href="#__codelineno-18-77"></a><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">libellé</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;Arrêter&quot;</span><span class="p">)){</span>
+<a id="__codelineno-18-78" name="__codelineno-18-78" href="#__codelineno-18-78"></a><span class="w">      </span><span class="c1">// the thread is told to stop</span>
+<a id="__codelineno-18-79" name="__codelineno-18-79" href="#__codelineno-18-79"></a><span class="w">      </span><span class="n">finHorloge</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-18-80" name="__codelineno-18-80" href="#__codelineno-18-80"></a><span class="w">       </span><span class="c1">// change the button label</span>
+<a id="__codelineno-18-81" name="__codelineno-18-81" href="#__codelineno-18-81"></a><span class="w">      </span><span class="n">btnGoStop</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;Lancer&quot;</span><span class="p">);</span>
+<a id="__codelineno-18-82" name="__codelineno-18-82" href="#__codelineno-18-82"></a><span class="w">       </span><span class="c1">// end</span>
+<a id="__codelineno-18-83" name="__codelineno-18-83" href="#__codelineno-18-83"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-18-84" name="__codelineno-18-84" href="#__codelineno-18-84"></a><span class="w">    </span><span class="p">}</span><span class="c1">//if</span>
+<a id="__codelineno-18-85" name="__codelineno-18-85" href="#__codelineno-18-85"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-18-86" name="__codelineno-18-86" href="#__codelineno-18-86"></a><span class="p">}</span><span class="w"> </span>
+</code></pre></div>
+<p>当用户点击“开始”按钮时，会使用一个匿名类创建一个线程：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="w">      </span><span class="n">Thread</span><span class="w"> </span><span class="n">thHorloge</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">(){</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">(){</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">          </span><span class="n">runHorloge</span><span class="p">();</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">        </span><span class="p">}</span>
+</code></pre></div>
+<p>该线程的 <em>run</em> 方法调用了应用程序的 <em>runHorloge</em> 方法。完成此操作后，线程即被启动：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>      // on lance le thread
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>      thHorloge.start();
+</code></pre></div>
+<p>随后将执行 <em>runHorloge</em> 方法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">runHorloge</span><span class="p">(){</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="c1">// we don&#39;t stop until we&#39;re told to stop</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">finHorloge</span><span class="p">){</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">       </span><span class="c1">// time recovery</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">      </span><span class="n">Calendar</span><span class="w"> </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">       </span><span class="c1">// it is displayed in the T</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">      </span><span class="n">txtHorloge</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">       </span><span class="c1">// waiting for a second</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">        </span><span class="c1">// output with error</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">      </span><span class="p">}</span><span class="c1">//try</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">    </span><span class="p">}</span><span class="c1">// while</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="w">  </span><span class="p">}</span><span class="c1">// runHorloge</span>
+</code></pre></div>
+<p>该方法的工作原理如下：</p>
+<ol>
+  <li>在<i>txtHorloge</i>文本框中显示当前时间
+  </li>
+  <li>暂停 1 秒
+  </li>
+  <li>在检查布尔变量 <i>finHorloge</i> 的状态后，重新执行步骤 1<i>；</i>当用户点击<i>“停止</i>”按钮时，该变量将被设为 true。
+  </li>
+</ol>
+<p><a id="toc11990047"></a>
+<a id="toc12502420"></a>
+<a id="toc12362932"></a>
+<a id="toc12361104"></a>
+<a id="toc12157557"></a></p>
+<h2 id="75">7.5. <span style="color: #4f81bd">一个 时钟小程序</span></h2>
+<p>我们使用标准方法将前面的图形应用程序转换为小程序，并创建以下 HTML 文档 <em>appletHorloge.htm</em>：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Applet Horloge<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Une applet horloge<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>    <span class="p">&lt;</span><span class="nt">applet</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>      <span class="na">code</span><span class="o">=</span><span class="s">&quot;appletHorloge.class&quot;</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>      <span class="na">width</span><span class="o">=</span><span class="s">&quot;150&quot;</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>      <span class="na">height</span><span class="o">=</span><span class="s">&quot;130&quot;</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="p">&gt;&lt;/</span><span class="nt">applet</span><span class="p">&gt;</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>    <span class="p">&lt;/</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>当我们双击此文档将其直接加载到IE中时，会看到以下显示效果：</p>
+<p><img src="images/100000000000014F000000E6D21CC036.png" width="334" height="229" style="width:8.827cm;height:6.061cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014F000000E6D21CC036.png" /></p>
+<p>在此示例中，小程序所需的所有元素都位于同一个文件夹中：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nx">E</span><span class="o">:</span><span class="err">\</span><span class="nx">data</span><span class="err">\</span><span class="nx">serge</span><span class="err">\</span><span class="nx">Jbuilder</span><span class="err">\</span><span class="nx">horloge</span><span class="err">\</span><span class="mf">1</span><span class="o">&gt;</span><span class="nx">dir</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="mf">13</span><span class="o">/</span><span class="mo">06</span><span class="o">/</span><span class="mf">2002</span><span class="w">  </span><span class="mf">12</span><span class="o">:</span><span class="mf">17</span><span class="w">                </span><span class="mf">3</span><span class="w"> </span><span class="mf">174</span><span class="w"> </span><span class="nx">appletHorloge</span><span class="p">.</span><span class="kd">class</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="mf">13</span><span class="o">/</span><span class="mo">06</span><span class="o">/</span><span class="mf">2002</span><span class="w">  </span><span class="mf">12</span><span class="o">:</span><span class="mf">17</span><span class="w">                  </span><span class="mf">658</span><span class="w"> </span><span class="nx">appletHorloge$1</span><span class="p">.</span><span class="kd">class</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="mf">13</span><span class="o">/</span><span class="mo">06</span><span class="o">/</span><span class="mf">2002</span><span class="w">  </span><span class="mf">12</span><span class="o">:</span><span class="mf">17</span><span class="w">                  </span><span class="mf">512</span><span class="w"> </span><span class="nx">appletHorloge$2</span><span class="p">.</span><span class="kd">class</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="mf">13</span><span class="o">/</span><span class="mo">06</span><span class="o">/</span><span class="mf">2002</span><span class="w">  </span><span class="mf">12</span><span class="o">:</span><span class="mf">20</span><span class="w">                  </span><span class="mf">245</span><span class="w"> </span><span class="nx">appletHorloge</span><span class="p">.</span><span class="nx">htm</span>
+</code></pre></div>
+<p>我们的小程序可以进一步改进。我们提到，当小程序加载时，会执行 <em>init</em> 方法，如果存在 <em>start</em> 方法，则随后执行该方法。此外，当用户离开页面时，如果存在 <em>stop</em> 方法，则会执行该方法。当用户返回小程序页面时，会再次调用 <em>start</em> 方法。 当小程序实现视觉动画线程时，通常会利用其 <em>start</em> 和 <em>stop</em> 方法来启动和停止这些线程。毕竟，当动画被隐藏时，视觉动画线程确实没有必要在后台继续运行。</p>
+<p>因此，我们在小程序中添加了以下 <em>start</em> 和 <em>stop</em> 方法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">(){</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="c1">// the page is hidden</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">     </span><span class="c1">// follow-up</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Page stop&quot;</span><span class="p">);</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">     </span><span class="c1">// the page is hidden - stop the thread</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">    </span><span class="n">finHorloge</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">start</span><span class="p">(){</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">     </span><span class="c1">// the page reappears</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">     </span><span class="c1">// follow-up</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Page start&quot;</span><span class="p">);</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">     </span><span class="c1">// restart a new clock thread if necessary</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">btnGoStop</span><span class="p">.</span><span class="na">getText</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;Arrêter&quot;</span><span class="p">)){</span>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="w">      </span><span class="c1">// change the wording</span>
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="w">      </span><span class="n">btnGoStop</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;Lancer&quot;</span><span class="p">);</span>
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="w">       </span><span class="c1">// and act as if the user had clicked on it</span>
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="w">      </span><span class="n">btnGoStop_actionPerformed</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="w">    </span><span class="p">}</span><span class="c1">//if</span>
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a><span class="w">  </span><span class="p">}</span><span class="c1">//start</span>
+</code></pre></div>
+<p>此外，我们在线程的 <em>run</em> 方法中添加了一个检查，用于确定其何时开始和停止：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">runHorloge</span><span class="p">(){</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="c1">// follow-up</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Thread horloge lancé&quot;</span><span class="p">);</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="c1">// we don&#39;t stop until we&#39;re told to stop</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="n">finHorloge</span><span class="p">){</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">       </span><span class="c1">// time recovery</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">      </span><span class="n">Calendar</span><span class="w"> </span><span class="n">calendrier</span><span class="o">=</span><span class="n">Calendar</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">H</span><span class="o">=</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">HOUR_OF_DAY</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">MINUTE</span><span class="p">)</span><span class="o">+</span><span class="s">&quot;:&quot;</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">      </span><span class="o">+</span><span class="n">calendrier</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">Calendar</span><span class="p">.</span><span class="na">SECOND</span><span class="p">);</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">       </span><span class="c1">// it is displayed in the T</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">      </span><span class="n">txtHorloge</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="n">H</span><span class="p">);</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="w">       </span><span class="c1">// waiting for a second</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="w">        </span><span class="c1">// output with error</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="w">      </span><span class="p">}</span><span class="c1">//try</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="w">    </span><span class="p">}</span><span class="c1">// while</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="w">    </span><span class="c1">// follow-up</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Thread horloge terminé&quot;</span><span class="p">);</span>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">// runHorloge</span>
+</code></pre></div>
+<p>现在我们使用 <em>AppletViewer</em> 运行该小程序：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nl">E</span><span class="p">:</span><span class="err">\</span><span class="n">data</span><span class="err">\</span><span class="n">serge</span><span class="err">\</span><span class="n">Jbuilder</span><span class="err">\</span><span class="n">horloge</span><span class="err">\</span><span class="mi">1</span><span class="o">&gt;</span><span class="n">appletviewer</span><span class="w"> </span><span class="n">appletHorloge</span><span class="p">.</span><span class="na">htm</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">Page</span><span class="w"> </span><span class="n">start</span><span class="w">    </span><span class="c1">// applet launched - page displayed</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">lancé</span><span class="w">    </span><span class="c1">// the thread is launched accordingly</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="n">Page</span><span class="w"> </span><span class="n">stop</span><span class="w">    </span><span class="c1">// iconized applet</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">terminé</span><span class="w">    </span><span class="c1">// the thread is stopped accordingly</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="n">Page</span><span class="w"> </span><span class="n">start</span><span class="w">    </span><span class="c1">// applet redisplayed</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">lancé</span><span class="w">    </span><span class="c1">// the thread is restarted</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">terminé</span><span class="w">    </span><span class="c1">// press stop button</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">lancé</span><span class="w">    </span><span class="c1">// press start button</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="n">Page</span><span class="w"> </span><span class="n">stop</span><span class="w">    </span><span class="c1">// icon applet</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">terminé</span><span class="w">    </span><span class="c1">// thread arrested accordingly</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="n">Page</span><span class="w"> </span><span class="n">start</span><span class="w">    </span><span class="c1">// applet redisplay</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="n">Thread</span><span class="w"> </span><span class="n">horloge</span><span class="w"> </span><span class="n">lancé</span><span class="w">    </span><span class="c1">// thread relaunched accordingly</span>
+</code></pre></div>
+<p>在 <em>AppletViewer</em> 中，当 <em>AppletViewer</em> 窗口可见时会触发<em>开始</em>事件，当窗口被最小化时会触发<em>停止</em>事件。上述结果表明，当 HTML 文档被隐藏时，如果线程处于活动状态，它确实会被停止。</p>
+<p><a id="toc12502421"></a>
+<a id="toc12362933"></a>
+<a id="toc12361105"></a>
+<a id="toc12157558"></a>
+<a id="toc11990048"></a>
+<a id="toc10974646"></a>
+<a id="toc459349536"></a>
+<a id="toc459264041"></a>
+<a id="toc459263804"></a>
+<a id="toc428596965"></a>
+<a id="toc427837422"></a></p>
+<h2 id="76">7.6. <span style="color: #4f81bd">任务同步</span></h2>
+<p>在之前的示例中，存在两个任务：</p>
+<ul>
+  <li>由应用程序本身代表的主任务
+  </li>
+  <li>负责时钟的任务
+  </li>
+</ul>
+
+<p>这两个任务之间的协调由主任务负责，它通过设置一个布尔变量来停止时钟线程。现在我们将探讨任务对共享资源的并发访问问题，该问题也被称为“资源共享”。为说明这一点，我们将首先分析一个示例。</p>
+<p><a id="toc12502422"></a>
+<a id="toc12362934"></a>
+<a id="toc12361106"></a>
+<a id="toc12157559"></a>
+<a id="toc11990049"></a>
+<a id="toc10974647"></a>
+<a id="toc459349537"></a>
+<a id="toc459264042"></a>
+<a id="toc459263805"></a>
+<a id="toc428596966"></a>
+<a id="toc427837423"></a></p>
+<h3 id="761">7.6.1. <span style="color: #4f81bd">一个未同步的计数器</span></h3>
+<p>请看以下图形界面： </p>
+<p><img src="images/10000000000002F80000023A2FFBF39C.png" width="379" height="284" style="width:10.028cm;height:7.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002F80000023A2FFBF39C.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>否。</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>类型</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>名称</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>角色</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JTextField</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">txtAGenerate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">指定要生成的线程数</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JTextField</div><div style="margin:0 0 0.5em 0">（不可编辑）</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">txtGenerated</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">显示生成的线程数</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JTextField</div><div style="margin:0 0 0.5em 0">(不可编辑)</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">txtStatus</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">提供有关遇到的错误以及应用程序本身的信息</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">JButton</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">btnGenerate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">启动线程生成</div></td></tr></table>
+
+<p>该应用程序的工作原理如下：</p>
+<ul>
+  <li>用户在字段 1 中指定要生成的线程数
+  </li>
+  <li>通过按钮 4 开始生成这些线程
+  </li>
+  <li>各线程读取字段2的值，将其递增，并显示新值。初始时，该字段的值为0。
+  </li>
+</ul>
+
+<p>生成的线程共享一个资源：字段2的值。此处旨在演示此类情况下可能遇到的问题。以下是一个执行示例：</p>
+<p><img src="images/1000000000000111000000D546A43AA2.png" width="273" height="213" style="width:7.223cm;height:5.636cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000111000000D546A43AA2.png" /></p>
+<p>我们可以看到，虽然请求生成1,000个线程，但实际仅统计到7个。应用程序的相关代码如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.awt.*</span><span class="p">;</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.awt.event.*</span><span class="p">;</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.swing.*</span><span class="p">;</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">interfaceSynchro</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JFrame</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">  </span><span class="n">JPanel</span><span class="w"> </span><span class="n">contentPane</span><span class="p">;</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">  </span><span class="n">JLabel</span><span class="w"> </span><span class="n">jLabel1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JLabel</span><span class="p">();</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">  </span><span class="n">JTextField</span><span class="w"> </span><span class="n">txtAGénérer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JTextField</span><span class="p">();</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">  </span><span class="n">JButton</span><span class="w"> </span><span class="n">btnGénérer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JButton</span><span class="p">();</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">  </span><span class="n">JTextField</span><span class="w"> </span><span class="n">txtStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JTextField</span><span class="p">();</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">  </span><span class="n">JTextField</span><span class="w"> </span><span class="n">txtGénérés</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JTextField</span><span class="p">();</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">  </span><span class="n">JLabel</span><span class="w"> </span><span class="n">jLabel2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JLabel</span><span class="p">();</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>
+<a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="w">   </span><span class="c1">// instance variables</span>
+<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">    </span><span class="n">Thread</span><span class="o">[]</span><span class="w"> </span><span class="n">tâches</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// threads</span>
+<a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">    </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">compteurs</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// meters</span>
+<a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a>
+<a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a><span class="w">   </span><span class="c1">//Building the frame</span>
+<a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">interfaceSynchro</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a><span class="p">..........</span>
+<a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a>
+<a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a><span class="w">   </span><span class="c1">//Initialize component</span>
+<a id="__codelineno-27-24" name="__codelineno-27-24" href="#__codelineno-27-24"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">jbInit</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-27-25" name="__codelineno-27-25" href="#__codelineno-27-25"></a><span class="p">......................</span>
+<a id="__codelineno-27-26" name="__codelineno-27-26" href="#__codelineno-27-26"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-27-27" name="__codelineno-27-27" href="#__codelineno-27-27"></a>
+<a id="__codelineno-27-28" name="__codelineno-27-28" href="#__codelineno-27-28"></a><span class="w">   </span><span class="c1">//Replaced, so we can get out when the window is closed</span>
+<a id="__codelineno-27-29" name="__codelineno-27-29" href="#__codelineno-27-29"></a><span class="w">  </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">processWindowEvent</span><span class="p">(</span><span class="n">WindowEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-30" name="__codelineno-27-30" href="#__codelineno-27-30"></a><span class="p">..................</span>
+<a id="__codelineno-27-31" name="__codelineno-27-31" href="#__codelineno-27-31"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-27-32" name="__codelineno-27-32" href="#__codelineno-27-32"></a>
+<a id="__codelineno-27-33" name="__codelineno-27-33" href="#__codelineno-27-33"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">btnGénérer_actionPerformed</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-34" name="__codelineno-27-34" href="#__codelineno-27-34"></a><span class="w">     </span><span class="c1">//thread generation</span>
+<a id="__codelineno-27-35" name="__codelineno-27-35" href="#__codelineno-27-35"></a>
+<a id="__codelineno-27-36" name="__codelineno-27-36" href="#__codelineno-27-36"></a><span class="w">     </span><span class="c1">// read the number of threads to generate</span>
+<a id="__codelineno-27-37" name="__codelineno-27-37" href="#__codelineno-27-37"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">nbThreads</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-27-38" name="__codelineno-27-38" href="#__codelineno-27-38"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-27-39" name="__codelineno-27-39" href="#__codelineno-27-39"></a><span class="w">      </span><span class="c1">// read the field containing the number of threads</span>
+<a id="__codelineno-27-40" name="__codelineno-27-40" href="#__codelineno-27-40"></a><span class="w">      </span><span class="n">nbThreads</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">txtAGénérer</span><span class="p">.</span><span class="na">getText</span><span class="p">().</span><span class="na">trim</span><span class="p">());</span>
+<a id="__codelineno-27-41" name="__codelineno-27-41" href="#__codelineno-27-41"></a><span class="w">      </span><span class="c1">// positive &gt;</span>
+<a id="__codelineno-27-42" name="__codelineno-27-42" href="#__codelineno-27-42"></a><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">nbThreads</span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Exception</span><span class="p">();</span>
+<a id="__codelineno-27-43" name="__codelineno-27-43" href="#__codelineno-27-43"></a><span class="w">    </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-27-44" name="__codelineno-27-44" href="#__codelineno-27-44"></a><span class="w">       </span><span class="c1">//error</span>
+<a id="__codelineno-27-45" name="__codelineno-27-45" href="#__codelineno-27-45"></a><span class="w">      </span><span class="n">txtStatus</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;Nombre invalide&quot;</span><span class="p">);</span>
+<a id="__codelineno-27-46" name="__codelineno-27-46" href="#__codelineno-27-46"></a><span class="w">       </span><span class="c1">// we start again</span>
+<a id="__codelineno-27-47" name="__codelineno-27-47" href="#__codelineno-27-47"></a><span class="w">      </span><span class="n">txtAGénérer</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">();</span>
+<a id="__codelineno-27-48" name="__codelineno-27-48" href="#__codelineno-27-48"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-27-49" name="__codelineno-27-49" href="#__codelineno-27-49"></a><span class="w">    </span><span class="p">}</span><span class="c1">//catch</span>
+<a id="__codelineno-27-50" name="__codelineno-27-50" href="#__codelineno-27-50"></a>
+<a id="__codelineno-27-51" name="__codelineno-27-51" href="#__codelineno-27-51"></a><span class="w">     </span><span class="c1">// initially no threads generated</span>
+<a id="__codelineno-27-52" name="__codelineno-27-52" href="#__codelineno-27-52"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;0&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// task cpteur at 0</span>
+<a id="__codelineno-27-53" name="__codelineno-27-53" href="#__codelineno-27-53"></a>
+<a id="__codelineno-27-54" name="__codelineno-27-54" href="#__codelineno-27-54"></a><span class="w">     </span><span class="c1">// threads are generated and launched</span>
+<a id="__codelineno-27-55" name="__codelineno-27-55" href="#__codelineno-27-55"></a><span class="w">    </span><span class="n">tâches</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="o">[</span><span class="n">nbThreads</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-27-56" name="__codelineno-27-56" href="#__codelineno-27-56"></a><span class="w">    </span><span class="n">compteurs</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="n">nbThreads</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-27-57" name="__codelineno-27-57" href="#__codelineno-27-57"></a><span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="n">tâches</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<a id="__codelineno-27-58" name="__codelineno-27-58" href="#__codelineno-27-58"></a><span class="w">      </span><span class="c1">// create thread i</span>
+<a id="__codelineno-27-59" name="__codelineno-27-59" href="#__codelineno-27-59"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-60" name="__codelineno-27-60" href="#__codelineno-27-60"></a><span class="w">          </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-61" name="__codelineno-27-61" href="#__codelineno-27-61"></a><span class="w">          </span><span class="n">incrémente</span><span class="p">();</span>
+<a id="__codelineno-27-62" name="__codelineno-27-62" href="#__codelineno-27-62"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-27-63" name="__codelineno-27-63" href="#__codelineno-27-63"></a><span class="w">      </span><span class="p">};</span><span class="c1">//thread i</span>
+<a id="__codelineno-27-64" name="__codelineno-27-64" href="#__codelineno-27-64"></a><span class="w">       </span><span class="c1">// define its name</span>
+<a id="__codelineno-27-65" name="__codelineno-27-65" href="#__codelineno-27-65"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">i</span><span class="p">);</span>
+<a id="__codelineno-27-66" name="__codelineno-27-66" href="#__codelineno-27-66"></a><span class="w">      </span><span class="c1">// start execution</span>
+<a id="__codelineno-27-67" name="__codelineno-27-67" href="#__codelineno-27-67"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-27-68" name="__codelineno-27-68" href="#__codelineno-27-68"></a><span class="w">    </span><span class="p">}</span><span class="c1">//for</span>
+<a id="__codelineno-27-69" name="__codelineno-27-69" href="#__codelineno-27-69"></a><span class="w">  </span><span class="p">}</span><span class="c1">//generate</span>
+<a id="__codelineno-27-70" name="__codelineno-27-70" href="#__codelineno-27-70"></a>
+<a id="__codelineno-27-71" name="__codelineno-27-71" href="#__codelineno-27-71"></a><span class="w">   </span><span class="c1">// increment</span>
+<a id="__codelineno-27-72" name="__codelineno-27-72" href="#__codelineno-27-72"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">(){</span>
+<a id="__codelineno-27-73" name="__codelineno-27-73" href="#__codelineno-27-73"></a><span class="w">     </span><span class="c1">// retrieve the thread number</span>
+<a id="__codelineno-27-74" name="__codelineno-27-74" href="#__codelineno-27-74"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">iThread</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-27-75" name="__codelineno-27-75" href="#__codelineno-27-75"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-27-76" name="__codelineno-27-76" href="#__codelineno-27-76"></a><span class="w">      </span><span class="n">iThread</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-27-77" name="__codelineno-27-77" href="#__codelineno-27-77"></a><span class="w">    </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-27-78" name="__codelineno-27-78" href="#__codelineno-27-78"></a><span class="w">     </span><span class="c1">// read the job counter value</span>
+<a id="__codelineno-27-79" name="__codelineno-27-79" href="#__codelineno-27-79"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-27-80" name="__codelineno-27-80" href="#__codelineno-27-80"></a><span class="w">      </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">getText</span><span class="p">());</span>
+<a id="__codelineno-27-81" name="__codelineno-27-81" href="#__codelineno-27-81"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){}</span>
+<a id="__codelineno-27-82" name="__codelineno-27-82" href="#__codelineno-27-82"></a><span class="w">     </span><span class="c1">// increment it</span>
+<a id="__codelineno-27-83" name="__codelineno-27-83" href="#__codelineno-27-83"></a><span class="w">    </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]++</span><span class="p">;</span>
+<a id="__codelineno-27-84" name="__codelineno-27-84" href="#__codelineno-27-84"></a>
+<a id="__codelineno-27-85" name="__codelineno-27-85" href="#__codelineno-27-85"></a><span class="w">     </span><span class="c1">// wait 100 milliseconds - the thread will then lose the processor</span>
+<a id="__codelineno-27-86" name="__codelineno-27-86" href="#__codelineno-27-86"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-27-87" name="__codelineno-27-87" href="#__codelineno-27-87"></a><span class="w">      </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-27-88" name="__codelineno-27-88" href="#__codelineno-27-88"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-27-89" name="__codelineno-27-89" href="#__codelineno-27-89"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-27-90" name="__codelineno-27-90" href="#__codelineno-27-90"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-91" name="__codelineno-27-91" href="#__codelineno-27-91"></a>
+<a id="__codelineno-27-92" name="__codelineno-27-92" href="#__codelineno-27-92"></a><span class="w">     </span><span class="c1">// the new counter is displayed</span>
+<a id="__codelineno-27-93" name="__codelineno-27-93" href="#__codelineno-27-93"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<a id="__codelineno-27-94" name="__codelineno-27-94" href="#__codelineno-27-94"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-27-95" name="__codelineno-27-95" href="#__codelineno-27-95"></a><span class="w">    </span><span class="c1">// follow-up</span>
+<a id="__codelineno-27-96" name="__codelineno-27-96" href="#__codelineno-27-96"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Thread &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">iThread</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-27-97" name="__codelineno-27-97" href="#__codelineno-27-97"></a><span class="w">  </span><span class="p">}</span><span class="c1">// increment</span>
+<a id="__codelineno-27-98" name="__codelineno-27-98" href="#__codelineno-27-98"></a>
+<a id="__codelineno-27-99" name="__codelineno-27-99" href="#__codelineno-27-99"></a><span class="p">}</span><span class="c1">// class</span>
+</code></pre></div>
+<p>让我们来分析一下这段代码：</p>
+<ul>
+  <li>该窗口声明了两个实例变量：
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="w">   </span><span class="c1">// instance variables</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">Thread</span><span class="o">[]</span><span class="w"> </span><span class="n">tâches</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// threads</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">compteurs</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// meters</span>
+</code></pre></div>
+<p><em>tasks</em> 数组将包含生成的线程。<em>counters</em> 数组将与 <em>tasks</em> 数组相关联。每个任务都将拥有自己的计数器，用于从 GUI 中获取 <em>txtGenerated</em> 字段的值。</p>
+<ul>
+  <li>点击<i>“生成</i>”按钮时，将执行 <i>btnGenerate_actionPerformed</i> 方法。 
+  </li>
+  <li>该方法首先获取要生成的线程数量。如果该数字无效，则会报告错误。随后生成请求的线程，并注意将它们的引用记录在一个数组中，同时为每个线程分配一个编号。生成的线程的 <i>run</i> 方法会调用该类的 <i>increment</i> 方法。所有线程均被启动（<i>start</i>）。与线程关联的计数器数组也会被创建。
+  </li>
+  <li><i>increment</i> 方法：
+  </li>
+  <li>读取 <i>txtGénérés</i> 字段的当前值，并将其存储在当前运行线程所属的计数器中
+  </li>
+  <li>暂停 100 毫秒，以故意使处理器空闲
+  </li>
+  <li>在 <i>txtGenerated</i> 字段中显示新值
+  </li>
+</ul>
+
+<p>现在让我们解释一下为什么线程计数不正确。假设需要生成 2 个线程。它们以不可预测的顺序执行。 其中一个线程先运行，并从计数器中读取值 0。随后它将计数器设为 1，但并未向窗口写入“ ”，而是主动暂停 100 毫秒。随后它失去处理器控制权，处理器被分配给另一个线程。该线程的操作方式与前一个相同：它读取窗口的计数器，并获取仍保留其中的 0。 它将计数器设为 1，并像前一个线程一样暂停 100 毫秒。随后处理器被分配回第一个线程：该线程将值 1 写入窗口计数器并终止。此时处理器被分配给第二个线程，该线程也写入 1。最终结果不正确。</p>
+<p>问题出在哪里？第二个线程读取了错误的值，因为第一个线程在完成其任务（即更新窗口中的计数器）之前就被中断了。这引出了程序中关键资源和关键区段的概念： </p>
+<ul>
+  <li>关键资源是指一次只能由一个线程持有的资源。在此，关键资源即窗口中的计数器 2。 
+  </li>
+  <li>程序中的临界区是指线程执行流中访问临界资源的一段指令序列。我们必须确保在此临界区期间，只有该线程能够访问该资源。
+  </li>
+</ul>
+<p><a id="toc12502423"></a>
+<a id="toc12362935"></a>
+<a id="toc12361107"></a>
+<a id="toc12157560"></a>
+<a id="toc11990050"></a>
+<a id="toc10974648"></a>
+<a id="toc459349538"></a>
+<a id="toc459264043"></a>
+<a id="toc459263806"></a>
+<a id="toc428596967"></a>
+<a id="toc427837424"></a></p>
+<h3 id="762">7.6.2. <span style="color: #4f81bd">按方法同步计数</span></h3>
+<p>在上一个示例中，每个线程都执行了窗口的<em>增量</em>方法。<em>增量</em>方法的声明如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>    private void incremente()
+</code></pre></div>
+<p>现在我们采用不同的声明方式：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="w">   </span><span class="c1">// increment</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">synchronized</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">(){</span>
+</code></pre></div>
+<p><code>**synchronized**</code> 关键字表示每次只能有一个线程执行 <em><code>increment</code></em> 方法。请考虑以下写法：</p>
+<ul>
+  <li>窗口对象 <i>F </i>在 <i>btnGenerate_actionPerformed</i> 中创建线程
+  </li>
+  <li>由 F 创建的两个线程 T1 和 T2
+  </li>
+</ul>
+
+<p>这两个线程均由 F 创建并启动。因此，它们都会执行 F<em>.run</em> 方法。假设 T1 先到达。它执行 F<em>.run</em>，然后<em>执行</em> F<em>.increment</em>（这是一个同步方法）。它读取计数器值 0，将其递增，然后暂停 100 毫秒。随后处理器被移交给 T2，T2 依次执行 F<em>.run</em> 然后执行 F<em>.increment</em>。 此时，T2 被阻塞，因为线程 T1 正在执行 F<em>.increment</em>，而 <strong><em>synchronized</em></strong> 关键字确保了每次只有一个线程可以执行 F<em>.increment</em>。T2 随后在未能读取计数器值的情况下失去了处理器控制权。100 毫秒后，T1 重新获得处理器控制权，显示计数器值为 1，退出 F<em>.increment</em> 并随后退出 F<em>.run</em>，最终终止。 随后 T2 重新获得处理器，此时可以执行 F<em>.incremente</em>，因为 T1 已不再执行该方法。T2 读取计数器值 1，将其递增，并暂停 100 毫秒。100 毫秒后，它重新获得处理器，显示计数器值 2，并同样终止。这次，获得的值是正确的。以下是一个经过测试的示例：</p>
+<p><img src="images/1000000000000113000000D6DBE0EDEE.png" width="273" height="212" style="width:7.213cm;height:5.613cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000113000000D6DBE0EDEE.png" /></p>
+<p><a id="toc12502424"></a>
+<a id="toc12362936"></a>
+<a id="toc12361108"></a>
+<a id="toc12157561"></a>
+<a id="toc11990051"></a>
+<a id="toc10974649"></a>
+<a id="toc459349539"></a>
+<a id="toc459264044"></a>
+<a id="toc459263807"></a>
+<a id="toc428596968"></a>
+<a id="toc427837425"></a></p>
+<h3 id="763">7.6.3. <span style="color: #4f81bd">通过对象同步的计数</span></h3>
+<p>在上一个示例中，对 <em>txtGénérés</em> 计数器的访问是由一个方法同步的。如果创建线程的窗口名为 F，我们也可以说 <em>F.incremente</em> 方法代表了一项资源，该资源应仅由单个线程在同一时间使用。因此，它是一项关键资源。对该资源的同步访问是由 <em>synchronized</em> 关键字确保的：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">synchronized</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">()</span>
+</code></pre></div>
+<p>也可以说，关键资源就是对象 F 本身。这比关键资源是 F<em>.increment</em> 的情况更为严格。事实上，在后一种情况下，如果线程 T1 执行了 <em>F.increment</em>，线程 T2 虽然无法执行 <em>F.increment</em>，但可以执行对象 F 的其他方法，无论这些方法是否被同步。 当对象 F 本身是关键资源时，一旦线程 T1 执行该对象的某个同步代码段，该对象的所有其他同步代码段对其他线程都将不可访问。 因此，如果线程 T1 执行了同步方法 <em>F.increment</em>，那么线程 T2 不仅无法执行 <em>F.increment</em>，也无法执行 F 的任何其他同步代码段，即使没有其他线程正在使用这些代码段。因此，这是一种限制性更强的方法。</p>
+<p>那么，假设窗口成为关键资源。此时，我们应编写如下代码：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="w">   </span><span class="c1">// increment</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">(){</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">     </span><span class="c1">// review section</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">    </span><span class="kd">synchronized</span><span class="p">(</span><span class="k">this</span><span class="p">){</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">       </span><span class="c1">// retrieve the thread number</span>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">iThread</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w">        </span><span class="n">iThread</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">      </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w">       </span><span class="c1">// read the job counter value</span>
+<a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="w">        </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">getText</span><span class="p">());</span>
+<a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){}</span>
+<a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="w">       </span><span class="c1">// increment it</span>
+<a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a><span class="w">      </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]++</span><span class="p">;</span>
+<a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a>
+<a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="w">       </span><span class="c1">// wait 100 milliseconds - the thread will then lose the processor</span>
+<a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-32-21" name="__codelineno-32-21" href="#__codelineno-32-21"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-32-22" name="__codelineno-32-22" href="#__codelineno-32-22"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a>
+<a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a><span class="w">       </span><span class="c1">// the new counter is displayed</span>
+<a id="__codelineno-32-25" name="__codelineno-32-25" href="#__codelineno-32-25"></a><span class="w">      </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<a id="__codelineno-32-26" name="__codelineno-32-26" href="#__codelineno-32-26"></a><span class="w">      </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-32-27" name="__codelineno-32-27" href="#__codelineno-32-27"></a><span class="w">    </span><span class="p">}</span><span class="c1">//synchronized</span>
+<a id="__codelineno-32-28" name="__codelineno-32-28" href="#__codelineno-32-28"></a><span class="w">  </span><span class="p">}</span><span class="c1">// increment</span>
+</code></pre></div>
+<p>所有线程都使用 <em><code>this</code></em> 窗口进行同步。运行时，我们得到与之前相同的正确结果。实际上，我们可以对所有线程都已知的任何对象进行同步。例如，以下是另一种方法，它也能得到相同的结果： </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="w">   </span><span class="c1">// instance variables</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">Thread</span><span class="o">[]</span><span class="w"> </span><span class="n">tâches</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// threads</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">compteurs</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// meters</span>
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span><span class="n">Object</span><span class="w"> </span><span class="n">synchro</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span><span class="w"> </span><span class="c1">// a thread synchronization object</span>
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="w">   </span><span class="c1">// increment</span>
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">(){</span>
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">     </span><span class="c1">// review section</span>
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">    </span><span class="kd">synchronized</span><span class="p">(</span><span class="n">synchro</span><span class="p">){</span>
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="p">..............</span>
+<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="w">    </span><span class="p">}</span><span class="c1">//synchronized</span>
+<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a><span class="w">  </span><span class="p">}</span><span class="c1">// increment</span>
+</code></pre></div>
+<p>该窗口创建了一个 <em>Object 类型的</em>对象，用于线程同步。与基于 <em><code>this</code></em> 对象进行同步的方法相比，此方法更具灵活性。在此情况下，如果线程 T1 正处于 <em><code>increment</code></em> 的同步段内，而线程 T2 希望执行同一 <em><code>this</code></em> 对象的另一个同步段（但该段由 <em><code>synchro</code></em> 以外的对象进行同步），则 T2 能够正常执行。</p>
+<p><a id="toc12502425"></a>
+<a id="toc12362937"></a>
+<a id="toc12361109"></a>
+<a id="toc12157562"></a>
+<a id="toc11990052"></a>
+<a id="toc10974650"></a>
+<a id="toc459349540"></a>
+<a id="toc459264045"></a>
+<a id="toc459263808"></a>
+<a id="toc428596969"></a>
+<a id="toc427837426"></a></p>
+<h3 id="764">7.6.4. <span style="color: #4f81bd">基于事件的同步</span></h3>
+<p>这次，我们使用一个布尔<em>变量 <code>canPass</code></em> 来指示线程是否可以进入临界区。一个没有同步的版本可能如下所示：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#0000ff">while</span>(! peutPasser);        <span style="color:#008000">// on attend que peutPasser passe à vrai</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">peutPasser=<span style="font-weight:bold;color:#0000ff">false</span>;            <span style="color:#008000">// aucun autre thread ne doit passer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">section critique;            <span style="color:#008000">// ici le thread est tout seul</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">peutPasser=<span style="font-weight:bold;color:#0000ff">true</span>;            <span style="color:#008000">// un autre thread peut passer dans la section critique</span></span></span>
+</code></pre></div>
+
+<p>第一个语句中，线程在等待 <em>canPass</em> 变为 true 时进行循环，这种做法效率低下：该线程不必要地占用了处理器资源。这被称为“主动等待”。我们可以按以下方式改进代码：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">while</span><span class="p">(</span><span class="o">!</span><span class="w"> </span><span class="n">peutPasser</span><span class="p">){</span><span class="w">        </span><span class="c1">// wait for peutPasser to change to true</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">   </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">    </span><span class="c1">// off for 100 ms</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">}</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="n">peutPasser</span><span class="o">=</span><span class="kc">false</span><span class="p">;</span><span class="w">            </span><span class="c1">// no other thread may pass</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="n">section</span><span class="w"> </span><span class="n">critique</span><span class="p">;</span><span class="w">            </span><span class="c1">// here the thread is all alone</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="n">peutPasser</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span><span class="w">            </span><span class="c1">// another thread can enter the critical section</span>
+</code></pre></div>
+<p>此处的等待循环更优：如果线程无法通过，它将休眠100毫秒，然后再次检查是否可以通过。在此期间，处理器将被分配给系统中的其他线程。</p>
+<p>实际上这两种方法都是错误的：它们无法防止两个线程同时进入临界区。假设线程 T1 检测到 <em>canPass</em> 为真。它将执行下一条指令，将 <em>canPass</em> 设为 false 以阻塞其他线程。然而，它很可能就在那一刻被抢占，无论是因为其处理器时间片已到期，还是因为优先级更高的任务请求了处理器，抑或是其他原因。 结果是它失去了处理器控制权。稍后它将重新获得控制权。在此期间，其他任务将获得处理器控制权，其中可能包括一个在等待 <em>peutPasser</em> 变为 true 时循环等待的线程 T2。它也会发现 <em>peutPasser</em> 为 true（第一个线程来不及将其设为 false），并同样进入临界区。而这本不该发生。</p>
+<p>该序列 </p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">while(! peutPasser){            // wait for peutPasser to change to true</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   <span style="font-weight:bold;color:#0000ff">try</span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        Thread.sleep(100);    // off for 100 ms</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    } <span style="font-weight:bold;color:#0000ff">catch</span> (Exception e) {}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}// while</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">peutPasser=false;                // no other thread may pass</span></span>
+</code></pre></div>
+
+<p>是一个必须通过同步机制进行保护的关键区。基于前面的示例，我们可以编写如下代码：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>synchronized<span style="color:#000000">(synchro){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        while(! peutPasser){            // wait for peutPasser to change to true</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span>try<span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                Thread.sleep(100);    // off for 100 ms</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            } </span>catch<span style="color:#000000"> (Exception e) {}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }//while</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        peutPasser=false;                // no other thread may pass</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }// synchronized</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    section critique;                    // here the thread is all alone</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    peutPasser=true;                    // another thread can enter the critical section</span></span>
+</code></pre></div>
+
+<p>此示例运行正常。我们可以通过避免线程在定期检查布尔值 <em>canPass</em> 时处于半活动等待状态来改进它。与其每 100 毫秒醒来一次检查 <em>canPass</em> 的状态，不如让它进入睡眠状态，并在 <em>canPass</em> 为 true 时请求被唤醒。我们将其编写如下：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">synchronized<span style="color:#000000">(synchro){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>if<span style="color:#000000"> (! peutPasser) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span>try<span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            synchro.wait();            // if we can&#x27;t get through then we wait</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#000000">} </span>catch<span style="color:#000000"> (Exception e){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#000000">…</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    peutPasser=false;            // no other thread may pass</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}// synchronized</span></span>
+</code></pre></div>
+
+<p><strong>synchro.wait()</strong> 操作只能由当前作为 <em>synchro</em> 对象“所有者”的线程执行。在此，该线程是 sequence：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">synchronized<span style="color:#000000">(synchro){</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    …</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}// synchronized</span></span>
+</code></pre></div>
+
+<p>这确保了线程拥有该 <em>synchro</em> 对象。通过 <strong>synchro.wait()</strong> 操作，线程会释放对同步锁的所有权。这是为什么呢？通常是因为它缺乏继续工作的资源。因此，与其阻塞其他正在等待 <em>synchro</em> 资源的线程，它会释放该资源并等待自己所缺的资源。 在我们的示例中，它等待布尔变量 <em>canPass</em> 变为 true。它将如何收到此事件的通知？如下所示：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">synchronized<span style="color:#000000">(synchro){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span>if<span style="color:#000000"> (! peutPasser) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span>try<span style="color:#000000">{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            synchro.wait();            // if we can&#x27;t get through then we wait</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#000000">} </span>catch<span style="color:#000000"> (Exception e){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#000000">…</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    }</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    peutPasser=false;            // no other thread may pass</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}// synchronized</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">section critique...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">synchronized<span style="color:#000000">(synchro){</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      synchro.notify();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    }</span><span style="color:#000000"></span></span></span>
+</code></pre></div>
+
+<p>让我们考虑第一个获取同步锁的线程，暂且称之为 T1。假设它发现 <em><code>canPass</code></em> 布尔值为 true（因为它是第一个线程），于是将其设为 false，随后退出由 <em>sync</em> 对象锁定的临界区。 此时，另一个线程可以进入临界区检查 <em><code>canPass</code></em> 的值。它会发现该值为 false，于是开始等待事件（<em>wait</em>）。在此过程中，它释放了对<em>同步</em>对象的持有权。随后，另一个线程可以进入临界区：由于 <em><code>canPass</code></em> 为 false，它同样会进入等待状态。因此，可能会有多个线程在<em>同步</em>对象上等待事件。</p>
+<p>让我们回到已获得访问权限的线程 T1。它执行临界区，随后发出信号，表示另一个线程现在可以继续执行。其操作顺序如下：</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">synchronized<span style="color:#000000">(synchro){</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      synchro.notify();</span><span style="color:#000000"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    }</span><span style="color:#000000"></span></span></span>
+</code></pre></div>
+
+<p>它必须首先使用 <em>synchronized</em> 语句重新获得<em>同步</em>对象的控制权。这应该不成问题，因为它竞争的线程即使暂时获得了<em>同步</em>对象，也必须通过 <em>wait</em> 操作将其释放，因为它们会发现 <em>peutPasser</em> 为 false。 因此，我们的线程 T1 最终将获得 <em>synchro</em> 对象的所有权。一旦完成，它将通过 <em>synchro.notify</em> 操作发出信号，表示必须唤醒被 <em>synchro.wait</em> 阻塞的某个线程。随后，它再次释放对<em>同步</em>对象的所有权，该对象随后被分配给某个等待中的线程。 该线程将从导致其暂停的 <em><code>wait</code></em> 语句之后的指令开始继续执行。随后，它将执行临界区，并发出 <em><code>synchro.notify</code></em> 来释放另一个线程。如此循环往复。</p>
+<p>让我们通过之前学过的计数示例来看看它是如何工作的。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">btnGénérer_actionPerformed</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">     </span><span class="c1">//thread generation</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">     </span><span class="c1">// read the number of threads to generate</span>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">nbThreads</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a><span class="w">      </span><span class="c1">// read the field containing the number of threads</span>
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a><span class="w">      </span><span class="n">nbThreads</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">txtAGénérer</span><span class="p">.</span><span class="na">getText</span><span class="p">().</span><span class="na">trim</span><span class="p">());</span>
+<a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a><span class="w">      </span><span class="c1">// positive &gt;</span>
+<a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">nbThreads</span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Exception</span><span class="p">();</span>
+<a id="__codelineno-35-11" name="__codelineno-35-11" href="#__codelineno-35-11"></a><span class="w">    </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-35-12" name="__codelineno-35-12" href="#__codelineno-35-12"></a><span class="w">       </span><span class="c1">//error</span>
+<a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a><span class="w">      </span><span class="n">txtStatus</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;Nombre invalide&quot;</span><span class="p">);</span>
+<a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a><span class="w">       </span><span class="c1">// we start again</span>
+<a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a><span class="w">      </span><span class="n">txtAGénérer</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">();</span>
+<a id="__codelineno-35-16" name="__codelineno-35-16" href="#__codelineno-35-16"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-35-17" name="__codelineno-35-17" href="#__codelineno-35-17"></a><span class="w">    </span><span class="p">}</span><span class="c1">//catch</span>
+<a id="__codelineno-35-18" name="__codelineno-35-18" href="#__codelineno-35-18"></a>
+<a id="__codelineno-35-19" name="__codelineno-35-19" href="#__codelineno-35-19"></a><span class="w">     </span><span class="c1">// RAZ job counter</span>
+<a id="__codelineno-35-20" name="__codelineno-35-20" href="#__codelineno-35-20"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;0&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// task cpteur at 0</span>
+<a id="__codelineno-35-21" name="__codelineno-35-21" href="#__codelineno-35-21"></a><span class="w">    </span><span class="c1">// 1st thread can pass</span>
+<a id="__codelineno-35-22" name="__codelineno-35-22" href="#__codelineno-35-22"></a><span class="w">    </span><span class="n">peutPasser</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-35-23" name="__codelineno-35-23" href="#__codelineno-35-23"></a><span class="w">     </span><span class="c1">// threads are generated and launched</span>
+<a id="__codelineno-35-24" name="__codelineno-35-24" href="#__codelineno-35-24"></a><span class="w">    </span><span class="n">tâches</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="o">[</span><span class="n">nbThreads</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-35-25" name="__codelineno-35-25" href="#__codelineno-35-25"></a><span class="w">    </span><span class="n">compteurs</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="n">nbThreads</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-35-26" name="__codelineno-35-26" href="#__codelineno-35-26"></a><span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="n">tâches</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<a id="__codelineno-35-27" name="__codelineno-35-27" href="#__codelineno-35-27"></a><span class="w">      </span><span class="c1">// create thread i</span>
+<a id="__codelineno-35-28" name="__codelineno-35-28" href="#__codelineno-35-28"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]=</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-35-29" name="__codelineno-35-29" href="#__codelineno-35-29"></a><span class="w">          </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-35-30" name="__codelineno-35-30" href="#__codelineno-35-30"></a><span class="w">          </span><span class="n">synchronise</span><span class="p">();</span>
+<a id="__codelineno-35-31" name="__codelineno-35-31" href="#__codelineno-35-31"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-35-32" name="__codelineno-35-32" href="#__codelineno-35-32"></a><span class="w">      </span><span class="p">};</span><span class="c1">//thread i</span>
+<a id="__codelineno-35-33" name="__codelineno-35-33" href="#__codelineno-35-33"></a><span class="w">       </span><span class="c1">// define its name</span>
+<a id="__codelineno-35-34" name="__codelineno-35-34" href="#__codelineno-35-34"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">i</span><span class="p">);</span>
+<a id="__codelineno-35-35" name="__codelineno-35-35" href="#__codelineno-35-35"></a><span class="w">      </span><span class="c1">// start execution</span>
+<a id="__codelineno-35-36" name="__codelineno-35-36" href="#__codelineno-35-36"></a><span class="w">      </span><span class="n">tâches</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-35-37" name="__codelineno-35-37" href="#__codelineno-35-37"></a><span class="w">    </span><span class="p">}</span><span class="c1">//for</span>
+<a id="__codelineno-35-38" name="__codelineno-35-38" href="#__codelineno-35-38"></a><span class="w">  </span><span class="p">}</span><span class="c1">//generate</span>
+</code></pre></div>
+<p>现在，线程不再执行 <em>increment</em> 方法，而是执行以下 <em>synchronize</em> 方法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="w">   </span><span class="c1">// thread synchronization step</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">synchronise</span><span class="p">(){</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">     </span><span class="c1">// request access to the critical section</span>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="kd">synchronized</span><span class="p">(</span><span class="n">synchro</span><span class="p">){</span>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="w">      </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="w">        </span><span class="c1">// can we get through?</span>
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="w"> </span><span class="n">peutPasser</span><span class="p">){</span>
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a><span class="w">          </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="o">+</span><span class="w"> </span><span class="s">&quot; en attente&quot;</span><span class="p">);</span>
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a><span class="w">          </span><span class="n">synchro</span><span class="p">.</span><span class="na">wait</span><span class="p">();</span>
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a><span class="w">         </span><span class="c1">// we have passed - we forbid other threads to pass</span>
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a><span class="w">        </span><span class="n">peutPasser</span><span class="o">=</span><span class="kc">false</span><span class="p">;</span>
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a><span class="w">        </span><span class="n">txtStatus</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">e</span><span class="p">);</span>
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a><span class="w">                    </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a><span class="w">      </span><span class="p">}</span><span class="c1">//try</span>
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a><span class="w">    </span><span class="p">}</span><span class="c1">// synchronized</span>
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a><span class="w">    </span><span class="c1">// review section</span>
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="o">+</span><span class="w"> </span><span class="s">&quot; passé&quot;</span><span class="p">);</span>
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a><span class="w">    </span><span class="n">incrémente</span><span class="p">();</span>
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a>
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a><span class="w">     </span><span class="c1">// we&#39;re done - we release any thread blocked at the entrance to the critical section</span>
+<a id="__codelineno-36-24" name="__codelineno-36-24" href="#__codelineno-36-24"></a><span class="w">    </span><span class="n">peutPasser</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-36-25" name="__codelineno-36-25" href="#__codelineno-36-25"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="o">+</span><span class="w"> </span><span class="s">&quot; terminé&quot;</span><span class="p">);</span>
+<a id="__codelineno-36-26" name="__codelineno-36-26" href="#__codelineno-36-26"></a><span class="w">    </span><span class="kd">synchronized</span><span class="p">(</span><span class="n">synchro</span><span class="p">){</span>
+<a id="__codelineno-36-27" name="__codelineno-36-27" href="#__codelineno-36-27"></a><span class="w">      </span><span class="n">synchro</span><span class="p">.</span><span class="na">notify</span><span class="p">();</span>
+<a id="__codelineno-36-28" name="__codelineno-36-28" href="#__codelineno-36-28"></a><span class="w">    </span><span class="p">}</span><span class="c1">// synchronized</span>
+<a id="__codelineno-36-29" name="__codelineno-36-29" href="#__codelineno-36-29"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="c1">// synchronize</span>
+</code></pre></div>
+<p>synchronize 方法的目的是逐个处理线程。它使用一个名为 <em>synchro</em> 的同步变量来实现这一点。<em>increment</em> 方法不再受 <em>synchronized</em> 关键字的保护：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="w">   </span><span class="c1">// increment</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">incrémente</span><span class="p">(){</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">     </span><span class="c1">// retrieve the thread number</span>
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">iThread</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">      </span><span class="n">iThread</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">());</span>
+<a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="w">    </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a><span class="w">     </span><span class="c1">// read the job counter value</span>
+<a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a><span class="w">      </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">getText</span><span class="p">());</span>
+<a id="__codelineno-37-11" name="__codelineno-37-11" href="#__codelineno-37-11"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){}</span>
+<a id="__codelineno-37-12" name="__codelineno-37-12" href="#__codelineno-37-12"></a><span class="w">     </span><span class="c1">// increment it</span>
+<a id="__codelineno-37-13" name="__codelineno-37-13" href="#__codelineno-37-13"></a><span class="w">    </span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]++</span><span class="p">;</span>
+<a id="__codelineno-37-14" name="__codelineno-37-14" href="#__codelineno-37-14"></a><span class="w">     </span><span class="c1">// wait 100 milliseconds - the thread will then lose the processor</span>
+<a id="__codelineno-37-15" name="__codelineno-37-15" href="#__codelineno-37-15"></a><span class="w">    </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-37-16" name="__codelineno-37-16" href="#__codelineno-37-16"></a><span class="w">      </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-37-17" name="__codelineno-37-17" href="#__codelineno-37-17"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-37-19" name="__codelineno-37-19" href="#__codelineno-37-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-37-20" name="__codelineno-37-20" href="#__codelineno-37-20"></a><span class="w">     </span><span class="c1">// the new counter is displayed</span>
+<a id="__codelineno-37-21" name="__codelineno-37-21" href="#__codelineno-37-21"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<a id="__codelineno-37-22" name="__codelineno-37-22" href="#__codelineno-37-22"></a><span class="w">    </span><span class="n">txtGénérés</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="o">+</span><span class="n">compteurs</span><span class="o">[</span><span class="n">iThread</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-37-23" name="__codelineno-37-23" href="#__codelineno-37-23"></a><span class="w">  </span><span class="p">}</span><span class="c1">// increment</span>
+</code></pre></div>
+<p>对于 5 个线程，结果如下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>0 passé
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>1 en attente
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>2 en attente
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>3 en attente
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>4 en attente
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>0 terminé
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>1 passé
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>1 terminé
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>2 passé
+<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>2 terminé
+<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>3 passé
+<a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a>3 terminé
+<a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a>4 passé
+<a id="__codelineno-38-14" name="__codelineno-38-14" href="#__codelineno-38-14"></a>4 terminé
+</code></pre></div>
+<p>设 T0 至 T4 为应用程序生成的五个线程。T0 最先获取同步锁，并发现 <em><code>peutPasser</code></em> 被设为 true。它将 <em><code>peutPasser</code></em> 设为 false 并继续执行：这就是<em>发送</em>第一条消息的目的。极有可能，它会继续执行临界区，具体来说是 <em><code>increment</code></em> 方法。 在此方法中，它将休眠 100 毫秒（<em>sleep</em>）。因此，它释放了处理器。处理器随后被分配给另一个线程 T1，该线程随即获取了<em>同步</em>对象的所有权。它发现无法继续执行，于是进入等待状态（<em>wait</em>）。随后，它释放了<em>同步</em>对象的所有权以及处理器。处理器被分配给线程 T2，后者遭遇了同样的命运。 在 T0 暂停的 100 毫秒内，线程 T1 至 T4 因此被挂起。这就是 4 条“等待”消息的含义。100 毫秒后，T0 重新获得处理器并完成其工作：这就是“0 完成”消息的含义。随后它释放其中一个被阻塞的线程并终止。 随后，释放的处理器被分配给一个空闲线程：即刚刚被释放的那个线程。在此处，它是 T1。线程 T1 随后进入临界区：这就是消息“1 <em>通过</em>”的含义。它完成所需操作后暂停 100 毫秒。此时处理器可供其他线程使用，但所有线程都在等待某个事件：因此没有线程能获取处理器。 100 毫秒后，线程 T1 重新获取处理器并终止：这就是消息“1 <em>passed”</em>的含义。线程 T1 到 T4 将与 T1 表现一致：这就是三组消息“passed”、“finished”的含义。</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        本教程由 <strong>Serge Tahé</strong> 编写，根据
+<em>知识共享 署名-非商业性使用-
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
